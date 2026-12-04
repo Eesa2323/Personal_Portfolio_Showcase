@@ -11,6 +11,7 @@ if (menuToggle && siteNav) {
 
 const projectModal = document.querySelector("#project-modal")
 const projectTriggers = document.querySelectorAll(".project-trigger")
+const projectRows = document.querySelectorAll(".project-row")
 
 const projects = {
 "coding-pathways": {
@@ -115,6 +116,16 @@ const projects = {
         github: "https://github.com/Eesa2323/Ledgerly_Bill_Spliiter_ASP_NET",
         images: ["legerly1.png", "legerly3.png", "legerly4.png"],
     },
+    "api-rate-limiter": {
+        kicker: "09 / API traffic management",
+        title: "API Rate Limiter and Traffic Management",
+        description:
+            "This project is an API traffic-management platform built with Java 17, Spring Boot, React, and TypeScript. Its dashboard lets users manage applications and API keys, configure rate-limit policies, view request activity, and test requests in a playground. The limiter supports sliding-window and refillable-bucket algorithms, with policies scoped by key, IP, endpoint, or application. Optional throttling and temporary IP bans help manage bursts and repeated rejections; H2 stores data locally, and JUnit and Vitest are used for testing.",
+        tags: ["Java 17", "Spring Boot", "React", "TypeScript", "H2", "JUnit", "Vitest"],
+        github: "https://github.com/Eesa2323/Api-Rate-Limiter-And-Traffic-Control",
+        live: "https://api-rate-limiter-and-traffic-contro.vercel.app/",
+        images: ["apilimiter1.png", "apilimiter2.png", "apilimiter3.png", "apilimiter4.png"],
+    },
 }
 
 if (projectModal && projectTriggers.length) {
@@ -123,11 +134,93 @@ if (projectModal && projectTriggers.length) {
     const modalDescription = document.querySelector("#modal-description")
     const modalTags = document.querySelector("#modal-tags")
     const modalGallery = document.querySelector("#modal-gallery")
+    const modalPanel = projectModal.querySelector(".modal-panel")
+    const lightbox = document.querySelector("#lightbox")
+    const lightboxImage = document.querySelector("#lightbox-image")
+    const main = projectModal.closest("main")
+    const backgroundElements = [
+        ...Array.from(document.body.children).filter((element) => element !== main),
+        ...Array.from(main.children).filter(
+            (element) => element !== projectModal && element !== lightbox,
+        ),
+    ]
+    const previousInert = new Map()
+    let modalOpener = null
+    let lightboxOpener = null
+
+    const setBackgroundInert = (inert) => {
+        backgroundElements.forEach((element) => {
+            if (inert) {
+                if (!previousInert.has(element)) {
+                    previousInert.set(element, element.inert)
+                }
+                element.inert = true
+            } else {
+                element.inert = previousInert.get(element) || false
+                previousInert.delete(element)
+            }
+        })
+    }
+
+    const getFocusableElements = (container) =>
+        Array.from(
+            container.querySelectorAll(
+                'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+            ),
+        ).filter((element) => !element.closest("[inert]") && element.getClientRects().length > 0)
+
+    const containTabFocus = (container, event) => {
+        const focusableElements = getFocusableElements(container)
+        if (!focusableElements.length) {
+            event.preventDefault()
+            return
+        }
+
+        const first = focusableElements[0]
+        const last = focusableElements[focusableElements.length - 1]
+        const focusIsOutside = !container.contains(document.activeElement)
+
+        if (event.shiftKey && (document.activeElement === first || focusIsOutside)) {
+            event.preventDefault()
+            last.focus()
+        } else if (
+            !event.shiftKey &&
+            (document.activeElement === last || focusIsOutside)
+        ) {
+            event.preventDefault()
+            first.focus()
+        }
+    }
+
+    const closeLightbox = () => {
+        lightbox.classList.remove("open")
+        lightbox.setAttribute("aria-hidden", "true")
+        lightbox.inert = true
+        projectModal.inert = false
+        const opener = lightboxOpener
+        lightboxOpener = null
+        if (opener && opener.isConnected) opener.focus()
+    }
+
     const closeModal = () => {
+        if (lightbox && lightbox.classList.contains("open")) closeLightbox()
         projectModal.classList.remove("open")
         projectModal.setAttribute("aria-hidden", "true")
+        projectModal.inert = true
         document.body.classList.remove("modal-open")
+        setBackgroundInert(false)
+        const opener = modalOpener
+        modalOpener = null
+        if (opener && opener.isConnected) opener.focus()
     }
+
+    projectRows.forEach((row) => {
+        row.addEventListener("click", (event) => {
+            if (event.target.closest("a, button")) return
+            const trigger = row.querySelector(".project-detail-trigger")
+            if (trigger) trigger.click()
+        })
+    })
 
     projectTriggers.forEach((trigger) => {
         trigger.addEventListener("click", () => {
@@ -153,13 +246,21 @@ if (projectModal && projectTriggers.length) {
             modalGallery.innerHTML = project.images
                 .map(
                     (image, index) =>
-                        `<figure><img src="images/${image}" alt="${project.title} screenshot ${index + 1}" loading="lazy"></figure>`,
+                        `<figure><button class="gallery-image-trigger" type="button" aria-label="Enlarge ${project.title} screenshot ${index + 1}"><img src="images/${image}" alt="${project.title} screenshot ${index + 1}" loading="lazy"></button></figure>`,
                 )
                 .join("")
+            modalOpener = trigger
+            projectModal.inert = false
+            if (lightbox) lightbox.inert = true
+            setBackgroundInert(true)
             projectModal.classList.add("open")
             projectModal.setAttribute("aria-hidden", "false")
             document.body.classList.add("modal-open")
-            projectModal.querySelector(".modal-close").focus()
+            window.setTimeout(() => {
+                if (projectModal.classList.contains("open")) {
+                    projectModal.querySelector(".modal-close").focus()
+                }
+            }, 50)
         })
     })
 
@@ -167,22 +268,23 @@ if (projectModal && projectTriggers.length) {
         element.addEventListener("click", closeModal)
     })
 
-    const lightbox = document.querySelector("#lightbox")
-    const lightboxImage = document.querySelector("#lightbox-image")
-
     if (lightbox && lightboxImage && modalGallery) {
-        const closeLightbox = () => {
-            lightbox.classList.remove("open")
-            lightbox.setAttribute("aria-hidden", "true")
-        }
-
         modalGallery.addEventListener("click", (event) => {
-            const img = event.target.closest("img")
-            if (!img) return
+            const trigger = event.target.closest(".gallery-image-trigger")
+            if (!trigger) return
+            const img = trigger.querySelector("img")
+            lightboxOpener = trigger
+            projectModal.inert = true
+            lightbox.inert = false
             lightboxImage.src = img.src
             lightboxImage.alt = img.alt
             lightbox.classList.add("open")
             lightbox.setAttribute("aria-hidden", "false")
+            window.setTimeout(() => {
+                if (lightbox.classList.contains("open")) {
+                    lightbox.querySelector(".lightbox-close").focus()
+                }
+            }, 50)
         })
 
         lightbox.querySelectorAll("[data-lightbox-close]").forEach((element) => {
@@ -195,6 +297,23 @@ if (projectModal && projectTriggers.length) {
     }
 
     document.addEventListener("keydown", (event) => {
-        if (event.key === "Escape" && projectModal.classList.contains("open")) closeModal()
+        if (event.key === "Escape") {
+            if (lightbox && lightbox.classList.contains("open")) {
+                closeLightbox()
+                event.preventDefault()
+            } else if (projectModal.classList.contains("open")) {
+                closeModal()
+                event.preventDefault()
+            }
+            return
+        }
+
+        if (event.key === "Tab") {
+            if (lightbox && lightbox.classList.contains("open")) {
+                containTabFocus(lightbox, event)
+            } else if (projectModal.classList.contains("open")) {
+                containTabFocus(modalPanel, event)
+            }
+        }
     })
 }

@@ -72,16 +72,13 @@
             <section class="project-list-heading page-wrap">
                 <p class="eyebrow">The work</p>
                 <h2>Projects I've made.</h2>
+                <p class="project-list-hint">Click any project to view full details, screenshots, and links.</p>
             </section>
             <section
                 class="project-list page-wrap"
                 aria-label="Project list"
             >
-                <button
-                    class="list-item project-trigger"
-                    type="button"
-                    data-project="coding-pathways"
-                >
+                <article class="list-item project-row">
                     <span class="list-number">01</span>
                     <div>
                         <h2>Coding Pathways</h2>
@@ -102,13 +99,17 @@
                         learning pathways for AI, DSA, game development, and software engineering,
                         plus realtime collaboration.
                     </p>
-                    <span class="list-arrow">↗</span>
-                </button>
-                <button
-                    class="list-item project-trigger"
-                    type="button"
-                    data-project="transit-optimiser"
-                >
+                    <button
+                        class="project-trigger project-detail-trigger"
+                        type="button"
+                        data-project="coding-pathways"
+                        aria-label="View details for Coding Pathways"
+                    >
+                        <span class="project-action-label">View details</span>
+                        <span class="list-arrow" aria-hidden="true">&#8599;</span>
+                    </button>
+                </article>
+                <article class="list-item project-row">
                     <span class="list-number">02</span>
                     <div>
                         <h2>Route optimiser</h2>
@@ -130,14 +131,47 @@
                         and comparing five graph algorithms through step-by-step animations and
                         performance metrics.
                     </p>
-                    <span class="list-arrow">↗</span>
-                </button>
-                <button
-                    class="list-item project-trigger"
-                    type="button"
-                    data-project="gridstock"
-                >
+                    <button
+                        class="project-trigger project-detail-trigger"
+                        type="button"
+                        data-project="transit-optimiser"
+                        aria-label="View details for Route optimiser"
+                    >
+                        <span class="project-action-label">View details</span>
+                        <span class="list-arrow" aria-hidden="true">&#8599;</span>
+                    </button>
+                </article>
+                <article class="list-item project-row" id="api-rate-limiter">
                     <span class="list-number">03</span>
+                    <div>
+                        <h2>API Rate Limiter and Traffic Management</h2>
+                        <a
+                            class="project-live-link"
+                            href="https://api-rate-limiter-and-traffic-contro.vercel.app/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            >Live site ↗</a
+                        >
+                        <div class="tag-list">
+                            <span>Java 17</span><span>Spring Boot</span><span>React</span
+                            ><span>TypeScript</span><span>H2</span><span>JUnit</span><span>Vitest</span>
+                        </div>
+                    </div>
+                    <p>
+                        This project is an API traffic-management platform built with Java 17, Spring Boot, React, and TypeScript. Its dashboard lets users manage applications and API keys, configure rate-limit policies, view request activity, and test requests in a playground.
+                    </p>
+                    <button
+                        class="project-trigger project-detail-trigger"
+                        type="button"
+                        data-project="api-rate-limiter"
+                        aria-label="View details for API Rate Limiter and Traffic Management"
+                    >
+                        <span class="project-action-label">View details</span>
+                        <span class="list-arrow" aria-hidden="true">&#8599;</span>
+                    </button>
+                </article>
+                <article class="list-item project-row">
+                    <span class="list-number">04</span>
                     <div>
                         <h2>GridStock</h2>
                         <div class="tag-list">
@@ -150,14 +184,18 @@
                         Dijkstra's algorithm computes optimal picking routes over a grid graph.
                         In-memory H2 DB, zero-setup demo.
                     </p>
-                    <span class="list-arrow">↗</span>
-                </button>
-                <button
-                    class="list-item project-trigger"
-                    type="button"
-                    data-project="lifemaxx"
-                >
-                    <span class="list-number">04</span>
+                    <button
+                        class="project-trigger project-detail-trigger"
+                        type="button"
+                        data-project="gridstock"
+                        aria-label="View details for GridStock"
+                    >
+                        <span class="project-action-label">View details</span>
+                        <span class="list-arrow" aria-hidden="true">&#8599;</span>
+                    </button>
+                </article>
+                <article class="list-item project-row">
+                    <span class="list-number">05</span>
                     <div>
                         <h2>Lifemaxx</h2>
                         <div class="tag-list">
@@ -169,14 +207,18 @@
                         people on the same path, and grow alongside a like-minded community. It
                         allows realtime messaging and interactive communities.
                     </p>
-                    <span class="list-arrow">↗</span>
-                </button>
-                <button
-                    class="list-item project-trigger"
-                    type="button"
-                    data-project="smart-task-engine"
-                >
-                    <span class="list-number">05</span>
+                    <button
+                        class="project-trigger project-detail-trigger"
+                        type="button"
+                        data-project="lifemaxx"
+                        aria-label="View details for Lifemaxx"
+                    >
+                        <span class="project-action-label">View details</span>
+                        <span class="list-arrow" aria-hidden="true">&#8599;</span>
+                    </button>
+                </article>
+                <article class="list-item project-row">
+                    <span class="list-number">06</span>
                     <div>
                         <h2>Smart Task &amp; Dependency Engine</h2>
                         <div class="tag-list">
@@ -192,15 +234,18 @@
                         detection and priority-based scheduling. Built with ASP.NET Core, C#, React,
                         TypeScript, Entity Framework Core, and Microservices.
                     </p>
-                    <span class="list-arrow">↗</span>
-                </button>
-                <button
-                    class="list-item project-trigger"
-                    type="button"
-                    data-project="ledgerly"
-                    id="ledgerly"
-                >
-                    <span class="list-number">06</span>
+                    <button
+                        class="project-trigger project-detail-trigger"
+                        type="button"
+                        data-project="smart-task-engine"
+                        aria-label="View details for Smart Task &amp; Dependency Engine"
+                    >
+                        <span class="project-action-label">View details</span>
+                        <span class="list-arrow" aria-hidden="true">&#8599;</span>
+                    </button>
+                </article>
+                <article class="list-item project-row" id="ledgerly">
+                    <span class="list-number">07</span>
                     <div>
                         <h2>Ledgerly</h2>
                         <div class="tag-list">
@@ -215,14 +260,18 @@
                         invitations, settlements, budgets, and live currency conversion via the
                         Frankfurter API.
                     </p>
-                    <span class="list-arrow">↗</span>
-                </button>
-                <button
-                    class="list-item project-trigger"
-                    type="button"
-                    data-project="news-outlet"
-                >
-                    <span class="list-number">07</span>
+                    <button
+                        class="project-trigger project-detail-trigger"
+                        type="button"
+                        data-project="ledgerly"
+                        aria-label="View details for Ledgerly"
+                    >
+                        <span class="project-action-label">View details</span>
+                        <span class="list-arrow" aria-hidden="true">&#8599;</span>
+                    </button>
+                </article>
+                <article class="list-item project-row">
+                    <span class="list-number">08</span>
                     <div>
                         <h2>Ink and Signal</h2>
                         <div class="tag-list">
@@ -233,14 +282,18 @@
                         A full-featured Flask blog/news application with SQLite persistence, user
                         authentication, post management, likes, comments, and notifications.
                     </p>
-                    <span class="list-arrow">↗</span>
-                </button>
-                <button
-                    class="list-item project-trigger"
-                    type="button"
-                    data-project="calorie-counter-bottom"
-                >
-                    <span class="list-number">08</span>
+                    <button
+                        class="project-trigger project-detail-trigger"
+                        type="button"
+                        data-project="news-outlet"
+                        aria-label="View details for Ink and Signal"
+                    >
+                        <span class="project-action-label">View details</span>
+                        <span class="list-arrow" aria-hidden="true">&#8599;</span>
+                    </button>
+                </article>
+                <article class="list-item project-row">
+                    <span class="list-number">09</span>
                     <div>
                         <h2>Calorie Counter</h2>
                         <div class="tag-list">
@@ -252,13 +305,22 @@
                         A team-built nutrition app that helps users count calories and track their
                         macros in one clear, accessible dashboard.
                     </p>
-                    <span class="list-arrow">↗</span>
-                </button>
+                    <button
+                        class="project-trigger project-detail-trigger"
+                        type="button"
+                        data-project="calorie-counter-bottom"
+                        aria-label="View details for Calorie Counter"
+                    >
+                        <span class="project-action-label">View details</span>
+                        <span class="list-arrow" aria-hidden="true">&#8599;</span>
+                    </button>
+                </article>
             </section>
             <div
                 class="project-modal"
                 id="project-modal"
                 aria-hidden="true"
+                inert
             >
                 <div
                     class="modal-backdrop"
@@ -321,6 +383,10 @@
                 class="lightbox"
                 id="lightbox"
                 aria-hidden="true"
+                role="dialog"
+                aria-modal="true"
+                aria-label="Enlarged project screenshot"
+                inert
             >
                 <button
                     class="lightbox-close"
